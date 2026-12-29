@@ -6,37 +6,35 @@ identity:
     teamKey: FAC
 # The Factoree sandbox image holds opencode, so the install runs only in a sandbox without it.
 bootstrap:
-  command: 'mise install && if ! command -v opencode >/dev/null; then npm install -g --prefix "$HOME/.local" opencode-ai && cd "$HOME/.local/lib/node_modules/opencode-ai" && node postinstall.mjs; fi'
+  command: 'export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 && mise install && dotnet restore Parcels.slnx && if ! command -v opencode >/dev/null; then npm install -g --prefix "$HOME/.local" opencode-ai && cd "$HOME/.local/lib/node_modules/opencode-ai" && node postinstall.mjs; fi'
   keyFiles:
     - .factoree/mise.toml
+    - src/Parcels/Parcels.csproj
+    - tests/Parcels.Tests/Parcels.Tests.csproj
   allowedDomains:
-    - api.github.com
-    - dl.google.com
+    - api.nuget.org
+    - builds.dotnet.microsoft.com
+    - ci.dot.net
+    - dot.net
     - github.com
-    - go.dev
-    - golang.org
     - mise-versions.jdx.dev
     - mise.jdx.dev
-    - objects.githubusercontent.com
-    - proxy.golang.org
+    - nodejs.org
     - registry.npmjs.org
-    - release-assets.githubusercontent.com
-    - storage.googleapis.com
-    - sum.golang.org
 verify:
   commands:
     - name: tree-clean
       run: git diff --check HEAD
     - name: build
-      run: go vet ./...
+      run: dotnet build Parcels.slnx
     - name: test
-      run: go test -count=1 ./...
+      run: dotnet test tests/Parcels.Tests
   coverage:
-    run: mkdir -p coverage && go test -count=1 -coverpkg=./... -coverprofile=coverage/cover.out ./...
-    report: coverage/cover.out
+    run: dotnet test tests/Parcels.Tests -p:CollectCoverage=true -p:CoverletOutputFormat=lcov -p:CoverletOutput=../../coverage/lcov.info
+    report: coverage/lcov.info
   testReport:
-    run: mkdir -p coverage && go test -count=1 -json ./... > coverage/report.json
-    report: coverage/report.json
+    run: dotnet test tests/Parcels.Tests --logger "trx;LogFileName=report.trx" --results-directory coverage
+    report: coverage/report.trx
 agents:
   implementer: opencode
   validator: opencode

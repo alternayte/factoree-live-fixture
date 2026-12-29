@@ -1,0 +1,33 @@
+namespace Parcels;
+
+public static class Price
+{
+    /// <summary>The price of a parcel in cents, or -1 when no service takes the parcel.</summary>
+    public static int Of(int grams, int zone, bool express = false, bool fragile = false, int insured = 0)
+    {
+        if (grams <= 0)
+            return -1;
+        if (grams > 30000)
+            return -1;
+        var price = 300;
+        if (grams > 500)
+            price = 450;
+        if (grams > 2000)
+            price = 700;
+        if (grams > 10000)
+            price = 1200;
+        if (zone == 2)
+            price += 250;
+        if (zone == 3)
+            price += 900;
+        if (express)
+            price *= 2;
+        if (fragile)
+            price += 175;
+        if (insured > 0)
+            price += 100;
+        if (insured > 5000)
+            price += 300;
+        return price;
+    }
+}
