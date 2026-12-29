@@ -8,7 +8,6 @@ public sealed class WeekPlanTests
     [Fact]
     public void The_week_plan_holds()
     {
-        Rates.Load();
         (DayOfWeek Day, int Hour, int Zone, int Want)[] cases =
         [
             (DayOfWeek.Monday, 9, 1, 1),

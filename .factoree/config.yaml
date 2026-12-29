@@ -6,12 +6,18 @@ identity:
     teamKey: FAC
 # The Factoree sandbox image holds opencode, so the install runs only in a sandbox without it.
 bootstrap:
-  command: 'mkdir -p "$XDG_RUNTIME_DIR" && export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 && mise install && dotnet restore Parcels.slnx && if ! command -v opencode >/dev/null; then npm install -g --prefix "$HOME/.local" opencode-ai && cd "$HOME/.local/lib/node_modules/opencode-ai" && node postinstall.mjs; fi'
+  command: 'export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 && mise install && dotnet restore Parcels.slnx && if ! command -v opencode >/dev/null; then npm install -g --prefix "$HOME/.local" opencode-ai && cd "$HOME/.local/lib/node_modules/opencode-ai" && node postinstall.mjs; fi'
   keyFiles:
     - .factoree/mise.toml
     - src/Parcels/Parcels.csproj
     - tests/Parcels.Tests/Parcels.Tests.csproj
   allowedDomains:
+    - go.dev
+    - dl.google.com
+    - proxy.golang.org
+    - sum.golang.org
+    - storage.googleapis.com
+    - golang.org
     - api.nuget.org
     - builds.dotnet.microsoft.com
     - ci.dot.net
@@ -26,9 +32,9 @@ verify:
     - name: tree-clean
       run: git diff --check HEAD
     - name: build
-      run: dotnet build Parcels.slnx
+      run: dotnet build Parcels.slnx && go vet ./...
     - name: test
-      run: dotnet test tests/Parcels.Tests
+      run: dotnet test tests/Parcels.Tests --no-build && go test -count=1 ./...
   coverage:
     run: dotnet test tests/Parcels.Tests -p:CollectCoverage=true -p:CoverletOutputFormat=lcov -p:CoverletOutput=../../coverage/lcov.info
     report: coverage/lcov.info
@@ -45,3 +51,6 @@ sandbox:
     - opencode.ai
     - models.dev
     - api.deepseek.com
+commits:
+  # A pull request title and its commit subject, such as "fix: name the third zone (FAC-113)".
+  subject: '{type}: {title} ({key})'
