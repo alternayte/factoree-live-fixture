@@ -6,7 +6,7 @@ identity:
     teamKey: FAC
 # The Factoree sandbox image holds opencode, so the install runs only in a sandbox without it.
 bootstrap:
-  command: 'export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 && mise install && dotnet restore Parcels.slnx && if ! command -v opencode >/dev/null; then npm install -g --prefix "$HOME/.local" opencode-ai && cd "$HOME/.local/lib/node_modules/opencode-ai" && node postinstall.mjs; fi'
+  command: 'mkdir -p "$XDG_RUNTIME_DIR" && export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 && mise install && dotnet restore Parcels.slnx && if ! command -v opencode >/dev/null; then npm install -g --prefix "$HOME/.local" opencode-ai && cd "$HOME/.local/lib/node_modules/opencode-ai" && node postinstall.mjs; fi'
   keyFiles:
     - .factoree/mise.toml
     - src/Parcels/Parcels.csproj
