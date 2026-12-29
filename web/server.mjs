@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { createServer } from "node:http";
 
 const services = JSON.parse(readFileSync(new URL("./services.json", import.meta.url), "utf8"));
-const rows = services.names.map((name) => `<li>${name}: ready</li>`).join("");
+const rows = services.services.map((name) => `<li>${name}: ready</li>`).join("");
 const page = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Parcel status</title></head><body><h1>Parcel status</h1><ul>${rows}</ul></body></html>`;
 
 createServer((request, response) => {
