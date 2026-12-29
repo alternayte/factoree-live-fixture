@@ -30,4 +30,14 @@ public static class Price
             price += 300;
         return price;
     }
+
+    /// <summary>The refund of a parcel price in cents for a parcel that arrives days late.</summary>
+    public static int Refund(int price, int daysLate)
+    {
+        if (daysLate <= 0)
+            return 0;
+        if (daysLate <= 3)
+            return price / 2;
+        return price;
+    }
 }
