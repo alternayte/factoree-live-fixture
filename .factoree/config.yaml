@@ -4,15 +4,39 @@ identity:
   product: factoree-test
   linear:
     teamKey: FAC
-# A Fly Sprite has no opencode, so the bootstrap installs it from npm into the user's home, which is
-# on the PATH. npm 12 runs no install script, so the bootstrap runs the postinstall that links the
-# binary. The Factoree sandbox image on Kiln already holds opencode, so the install is skipped there.
+# The Factoree sandbox image holds opencode, so the install runs only in a sandbox without it.
 bootstrap:
-  command: 'if ! command -v opencode >/dev/null; then npm install -g --prefix "$HOME/.local" opencode-ai && cd "$HOME/.local/lib/node_modules/opencode-ai" && node postinstall.mjs; fi'
+  command: 'mise install && if ! command -v opencode >/dev/null; then npm install -g --prefix "$HOME/.local" opencode-ai && cd "$HOME/.local/lib/node_modules/opencode-ai" && node postinstall.mjs; fi'
+  keyFiles:
+    - .factoree/mise.toml
+  allowedDomains:
+    - api.github.com
+    - dl.google.com
+    - github.com
+    - go.dev
+    - golang.org
+    - mise-versions.jdx.dev
+    - mise.jdx.dev
+    - objects.githubusercontent.com
+    - proxy.golang.org
+    - registry.npmjs.org
+    - release-assets.githubusercontent.com
+    - storage.googleapis.com
+    - sum.golang.org
 verify:
   commands:
     - name: tree-clean
       run: git diff --check HEAD
+    - name: build
+      run: go vet ./...
+    - name: test
+      run: go test -count=1 ./...
+  coverage:
+    run: mkdir -p coverage && go test -count=1 -coverpkg=./... -coverprofile=coverage/cover.out ./...
+    report: coverage/cover.out
+  testReport:
+    run: mkdir -p coverage && go test -count=1 -json ./... > coverage/report.json
+    report: coverage/report.json
 agents:
   implementer: opencode
   validator: opencode
