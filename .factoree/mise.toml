@@ -1,2 +1,5 @@
+[env]
+DOTNET_SYSTEM_GLOBALIZATION_INVARIANT = "1"
+
 [tools]
-go = "1.24.11"
+dotnet = "10.0.403"
