@@ -3,3 +3,4 @@ DOTNET_SYSTEM_GLOBALIZATION_INVARIANT = "1"
 
 [tools]
 dotnet = "10.0.403"
+go = "1.24.11"

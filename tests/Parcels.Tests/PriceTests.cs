@@ -8,7 +8,6 @@ public sealed class PriceTests
     [Fact]
     public void Each_limit_of_the_price_list_holds()
     {
-        Rates.Load();
         (int Grams, int Zone, bool Express, bool Fragile, int Insured, int Want)[] cases =
         [
             (0, 1, false, false, 0, -1),
