@@ -34,7 +34,7 @@ verify:
     - name: build
       run: dotnet build Parcels.slnx && go vet ./...
     - name: test
-      run: dotnet test tests/Parcels.Tests --no-build && go test -count=1 ./...
+      run: dotnet test tests/Parcels.Tests --no-build && go test -count=1 ./... && sh scripts/soak.sh
   coverage:
     run: dotnet test tests/Parcels.Tests -p:CollectCoverage=true -p:CoverletOutputFormat=lcov -p:CoverletOutput=../../coverage/lcov.info
     report: coverage/lcov.info
