@@ -51,6 +51,11 @@ sandbox:
     - opencode.ai
     - models.dev
     - api.deepseek.com
+preview:
+  enabled: true
+  command: node web/server.mjs
+  readyUrl: http://localhost:8080/
+  timeoutSeconds: 60
 commits:
   # A pull request title and its commit subject, such as "fix: name the third zone (FAC-113)".
   subject: '{type}: {title} ({key})'
