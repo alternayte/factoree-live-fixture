@@ -33,6 +33,12 @@ public static class Price
         return price;
     }
 
+    /// <summary>The weekend price of a parcel in cents: the price plus a quarter of it, rounded down.</summary>
+    public static int Weekend(int price)
+    {
+        return price + price / 4;
+    }
+
     /// <summary>The refund of a parcel price in cents for a parcel that arrives days late.</summary>
     public static int Refund(int price, int daysLate)
     {
