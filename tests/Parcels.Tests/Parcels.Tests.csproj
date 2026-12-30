@@ -12,6 +12,9 @@
     <PackageReference Include="coverlet.msbuild" Version="6.0.4" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="data/*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="../../src/Parcels/Parcels.csproj" />
   </ItemGroup>
 </Project>
