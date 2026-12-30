@@ -2,7 +2,7 @@ namespace Parcels;
 
 public static class Price
 {
-    /// <summary>The price of a parcel in cents, or -1 when no service takes the parcel.</summary>
+    /// <summary>The price of a parcel in cents, in steps of 5 and at most 2550, or -1 when no service takes the parcel.</summary>
     public static int Of(int grams, int zone, bool express = false, bool fragile = false, int insured = 0)
     {
         if (grams <= 0)
@@ -26,8 +26,10 @@ public static class Price
             price += 175;
         if (insured > 0)
             price += 100;
-        if (insured > 5000)
-            price += 300;
+        price += insured / 50;
+        price -= price % 5;
+        if (price >= 2550)
+            price = 2550;
         return price;
     }
 
