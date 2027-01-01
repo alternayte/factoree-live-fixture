@@ -10,7 +10,7 @@ func TestFuel(t *testing.T) {
 		want  int
 	}{
 		{"a thousand cents", 1000, 80},
-		{"rounded down", 1010, 80},
+		{"rounded up", 1010, 81},
 		{"no price", 0, 0},
 	} {
 		if got := Fuel(c.price); got != c.want {
