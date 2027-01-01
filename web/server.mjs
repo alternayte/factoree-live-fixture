@@ -13,3 +13,4 @@ createServer((request, response) => {
   }
   response.writeHead(200, { "content-type": "text/html; charset=utf-8" }).end(page);
 }).listen(8080, "0.0.0.0");
+// The list of the services comes from services.json.
