@@ -1,4 +1,4 @@
-// The status page of the parcel service, on port 8080.
+// The status page of the parcel service. It listens on port 8080.
 import { readFileSync } from "node:fs";
 import { createServer } from "node:http";
 
